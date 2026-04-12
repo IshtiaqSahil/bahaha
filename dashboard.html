@@ -65,7 +65,7 @@
     }
 
     /* Nav links */
-    .dash-nav { padding: 16px 0; flex: 1; }
+    .dash-nav { padding: 16px 0; display: flex; flex-direction: column; overflow-y: auto; }
     .dash-nav-section {
       font-family: var(--font-cond); font-size: 9px; letter-spacing: 3px;
       text-transform: uppercase; color: #2a2a2a;
@@ -73,8 +73,8 @@
     }
     .dash-nav-link {
       display: flex; align-items: center; gap: 12px;
-      padding: 11px 28px;
-      font-family: var(--font-cond); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 10px 18px;
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
       color: var(--gray); text-decoration: none;
       border-left: 2px solid transparent;
       transition: color 0.2s, background 0.2s, border-color 0.2s;
@@ -87,6 +87,7 @@
     .dash-signout-block {
       padding: 16px 28px 24px;
       border-top: 1px solid var(--line);
+      margin-top: auto;
     }
     .dash-signout {
       font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
@@ -506,7 +507,7 @@
         adminLink.href = 'adminevents.html';
         adminLink.className = 'dash-nav-link';
         adminLink.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg> Admin Panel';
-        document.querySelector('.dash-nav').prepend(adminLink);
+        document.querySelector('.dash-nav').insertBefore(adminLink, document.querySelector('.dash-nav').firstChild);
       }
     } else {
       window.location.href = 'index.html';
