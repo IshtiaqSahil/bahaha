@@ -255,7 +255,7 @@ nav.scrolled {
 
 /* ── PAGE HERO (sub-pages) ── */
 .page-hero { height: 52vh; min-height: 380px; position: relative; display: flex; align-items: flex-end; padding: 0 var(--pad) 52px; overflow: hidden; }
-.page-hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1800&q=80') center/cover no-repeat; filter: brightness(0.28); }
+.page-hero-bg { position: absolute; inset: 0; background: url('assets/images/430336d8-ff7e-4269-a8ab-1b8765140dbc.jpg') center/cover no-repeat; filter: brightness(0.28); }
 .page-hero-content { position: relative; z-index: 2; }
 .page-hero-label { font-family: var(--font-cond); font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
 .page-hero-title { font-family: var(--font-display); font-size: clamp(60px, 10vw, 120px); line-height: 0.9; letter-spacing: 2px; }
