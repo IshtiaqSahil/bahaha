@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlights &amp; Gallery — BOUNDLESS FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Barlow:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── FILTER TABS ── */
+    .filter-bar {
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 0 var(--pad); overflow-x: auto;
+      position: sticky; top: 68px; z-index: 10;
+      background: var(--black); backdrop-filter: blur(10px);
+    }
+    .filter-btn {
+      font-family: var(--font-cond); font-size: 13px; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gray);
+      background: none; border: none; cursor: pointer;
+      padding: 18px 24px 16px; white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      position: relative; bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .filter-btn:hover { color: var(--white); }
+    .filter-btn.active { color: var(--white); border-bottom-color: var(--gold); }
+
+    /* ── FILTER SECTIONS ── */
+    .filter-section { display: none; }
+    .filter-section.active { display: block; }
+
+    /* ── MASONRY GALLERY ── */
+    .masonry-wrap { padding: 64px var(--pad); }
+    .masonry {
+      columns: 3; column-gap: 6px;
+    }
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 6px;
+      position: relative; overflow: hidden; cursor: pointer;
+      border-radius: 0;
+    }
+    .masonry-item img {
+      width: 100%; display: block;
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+      filter: brightness(0.88) grayscale(8%);
+    }
+    .masonry-item:hover img { transform: scale(1.04); filter: brightness(1) grayscale(0%); }
+    .masonry-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .masonry-item:hover .masonry-overlay { opacity: 1; }
+    .masonry-caption {
+      font-family: var(--font-cond); font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--white);
+      transform: translateY(6px); transition: transform 0.3s;
+    }
+    .masonry-item:hover .masonry-caption { transform: none; }
+
+    /* ── VIDEO GRID ── */
+    .video-section { padding: 0 var(--pad) 64px; }
+    .video-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 6px; margin-top: 40px;
+    }
+    .video-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 16/9; background: #111;
+    }
+    .video-thumb {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s, filter 0.4s;
+      filter: brightness(0.7);
+    }
+    .video-item:hover .video-thumb { transform: scale(1.04); filter: brightness(0.85); }
+    .video-play-btn {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-circle {
+      width: 64px; height: 64px;
+      border: 2px solid rgba(255,255,255,0.8);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+      background: rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    }
+    .video-item:hover .play-circle {
+      transform: scale(1.12);
+      background: rgba(252,194,0,0.25);
+      border-color: var(--gold);
+    }
+    .play-triangle {
+      width: 0; height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 18px solid var(--white);
+      margin-left: 5px;
+      transition: border-left-color 0.3s;
+    }
+    .video-item:hover .play-triangle { border-left-color: var(--gold); }
+    .video-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 20px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    }
+    .video-title {
+      font-family: var(--font-cond); font-size: 15px; letter-spacing: 1px;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .video-meta {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .video-duration {
+      position: absolute; top: 12px; right: 14px;
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 1px;
+      color: var(--white); background: rgba(0,0,0,0.55);
+      padding: 3px 8px;
+    }
+
+    /* ── PAST EVENTS GRID ── */
+    .events-section { padding: 64px var(--pad); }
+    .featured-event {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line); overflow: hidden; margin-bottom: 40px;
+    }
+    .fe-img-wrap { position: relative; min-height: 420px; overflow: hidden; }
+    .fe-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: transform 0.7s; }
+    .featured-event:hover .fe-img-wrap img { transform: scale(1.04); }
+    .fe-tag {
+      position: absolute; top: 20px; left: 20px;
+      font-family: var(--font-cond); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      background: var(--gold); color: var(--black); padding: 5px 12px;
+    }
+    .fe-body {
+      background: #080808; padding: 52px 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-left: 3px solid var(--gold);
+    }
+    .fe-meta { font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .fe-title { font-family: var(--font-display); font-size: clamp(32px,4vw,52px); line-height: 0.95; letter-spacing: 1.5px; margin-bottom: 18px; }
+    .fe-title .stroke { -webkit-text-stroke: 1px var(--white); color: transparent; }
+    .fe-desc { font-size: 15px; color: var(--gray); line-height: 1.85; margin-bottom: 28px; }
+    .fe-stats { display: flex; gap: 1px; background: var(--line); margin-bottom: 32px; }
+    .fe-stat { background: #0d0d0d; padding: 18px 24px; flex: 1; text-align: center; }
+    .fe-stat-num { font-family: var(--font-display); font-size: 32px; line-height: 1; color: var(--gold); }
+    .fe-stat-label { font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+
+    .event-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); }
+    .ev-card { background: #0a0a0a; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: background 0.2s; }
+    .ev-card:hover { background: #111; }
+    .ev-card-img { height: 200px; overflow: hidden; }
+    .ev-card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(15%); transition: transform 0.5s, filter 0.4s; }
+    .ev-card:hover .ev-card-img img { transform: scale(1.05); filter: grayscale(0%); }
+    .ev-card-body { padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column; }
+    .ev-meta { font-family: var(--font-cond); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .ev-title { font-family: var(--font-display); font-size: 22px; letter-spacing: 1px; margin-bottom: 10px; line-height: 1.1; }
+    .ev-desc { font-size: 13px; color: var(--gray); line-height: 1.65; flex: 1; margin-bottom: 14px; }
+    .ev-footer { display: flex; justify-content: space-between; align-items: center; }
+    .ev-badge {
+      font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 10px; border: 1px solid;
+    }
+    .ev-badge.win    { border-color: #27ae60; color: #27ae60; }
+    .ev-badge.runner { border-color: var(--gold); color: var(--gold); }
+    .ev-badge.part   { border-color: var(--gray); color: var(--gray); }
+    .ev-arrow { color: var(--gold); font-size: 14px; }
+
+    /* ── ACHIEVEMENTS ── */
+    .achieve-section { padding: 64px var(--pad); background: #080808; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); margin-top: 40px; }
+    .cert-card { background: #0a0a0a; padding: 36px 30px; transition: background 0.2s; border-top: 3px solid transparent; }
+    .cert-card:hover { background: #111; }
+    .cert-card.gold-card { border-top-color: var(--gold); }
+    .cert-card.silver-card { border-top-color: #9b9b9b; }
+    .cert-card.bronze-card { border-top-color: #a0522d; }
+    .cert-medal { font-size: 36px; margin-bottom: 14px; }
+    .cert-name { font-family: var(--font-display); font-size: 22px; letter-spacing: 1px; margin-bottom: 6px; }
+    .cert-event { font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .cert-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+    .cert-year { font-family: var(--font-display); font-size: 13px; color: #2a2a2a; margin-top: 14px; letter-spacing: 3px; }
+
+
+    /* ── EVENT DETAIL OVERLAY ── */
+    .ev-overlay {
+      position: fixed; inset: 0; z-index: 998;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .ev-overlay.open { opacity: 1; pointer-events: all; }
+    .ev-overlay-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(14px);
+    }
+    .ev-overlay-box {
+      position: relative; z-index: 2;
+      background: #0d0d0d;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      width: min(560px, calc(100vw - 32px));
+      max-height: 88vh; overflow-y: auto;
+      padding: 48px 44px;
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .ev-overlay.open .ev-overlay-box { transform: none; }
+    .ev-overlay-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray); transition: color 0.2s;
+    }
+    .ev-overlay-close:hover { color: var(--white); }
+    .ev-overlay-tag {
+      font-family: var(--font-cond); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .ev-overlay-title {
+      font-family: var(--font-display); font-size: clamp(28px,4vw,42px);
+      letter-spacing: 1.5px; line-height: 0.95; margin-bottom: 16px;
+    }
+    .ev-overlay-meta {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 24px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .ev-overlay-body {
+      font-size: 15px; color: var(--gray); line-height: 1.85;
+    }
+    .ev-overlay-body p { margin-bottom: 14px; }
+    .ev-overlay-body p:last-child { margin-bottom: 0; }
+    .ev-overlay-body strong { color: var(--white); font-weight: 400; }
+    .ev-overlay-badge-wrap { margin-top: 28px; }
+    .ev-overlay-badge {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border: 1px solid;
+    }
+    .ev-overlay-badge.win    { border-color: #27ae60; color: #27ae60; }
+    .ev-overlay-badge.runner { border-color: var(--gold); color: var(--gold); }
+    .ev-overlay-badge.part   { border-color: var(--gray); color: var(--gray); }
+
+    /* ── APPLE-STYLE LIGHTBOX ── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lb-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(20px) saturate(0.4);
+      -webkit-backdrop-filter: blur(20px) saturate(0.4);
+    }
+    .lb-content {
+      position: relative; z-index: 2;
+      max-width: min(88vw, 1100px); max-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .lightbox.open .lb-content { transform: scale(1); }
+    .lb-media {
+      max-width: 100%; max-height: 80vh;
+      object-fit: contain; display: block;
+      border-radius: 12px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .lb-video {
+      width: min(80vw, 960px); aspect-ratio: 16/9;
+      border-radius: 12px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.8);
+    }
+    .lb-close {
+      position: fixed; top: 24px; right: 28px; z-index: 1000;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.22); transform: scale(1.08); }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white); font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      backdrop-filter: blur(8px); z-index: 1000;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.2); transform: translateY(-50%) scale(1.08); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-caption {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-cond); font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+      padding: 8px 20px; border-radius: 20px; white-space: nowrap;
+      z-index: 1000;
+    }
+    .lb-counter {
+      position: fixed; top: 28px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px;
+      color: rgba(255,255,255,0.4); z-index: 1000;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .masonry { columns: 2; }
+      .featured-event { grid-template-columns: 1fr; }
+      .fe-img-wrap { min-height: 280px; }
+      .fe-body { padding: 36px 32px; }
+      .event-cards { grid-template-columns: 1fr 1fr; }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .masonry { columns: 1; }
+      .event-cards { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .lb-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">BOUNDLESS FC</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="highlights.html" class="active">Highlights</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+    <a href="#" class="nav-join open-login" data-tab="register">Join</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('assets/images/IMG/club match active shot 3.jpeg');"></div>
+    <div class="page-hero-content">
+      <span class="page-hero-label">Highlights &amp; Gallery</span>
+      <h1 class="page-hero-title">OUR<br><span class="stroke">JOURNEY</span></h1>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="gallery">Gallery</button>
+    <button class="filter-btn" data-filter="videos">Videos</button>
+    <button class="filter-btn" data-filter="events">Past Events</button>
+    <button class="filter-btn" data-filter="achievements">Achievements</button>
+  </div>
+
+  <!-- ═══ GALLERY ═══ -->
+  <div class="filter-section active" id="filter-gallery">
+    <div class="masonry-wrap">
+      <div class="masonry" id="gallery-masonry">
+
+        <div class="masonry-item" data-src="assets/images/IMG/club match active shot 1.jpeg" data-cap="Match Action">
+          <img src="assets/images/IMG/club match active shot 1.jpeg" alt="Match action" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Match Action</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot night 1.jpeg" data-cap="Night Session">
+          <img src="assets/images/IMG/club group shot night 1.jpeg" alt="Night session" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Night Session</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot day 1.jpeg" data-cap="Day Training">
+          <img src="assets/images/IMG/club group shot day 1.jpeg" alt="Day training" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Day Training</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club match active shot 2.jpeg" data-cap="In the Game">
+          <img src="assets/images/IMG/club match active shot 2.jpeg" alt="In the game" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">In the Game</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot night 2.jpeg" data-cap="Squad Night">
+          <img src="assets/images/IMG/club group shot night 2.jpeg" alt="Squad night" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Squad Night</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club match group photo.jpeg" data-cap="Match Day Squad">
+          <img src="assets/images/IMG/club match group photo.jpeg" alt="Match day squad" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Match Day Squad</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot night 3.jpeg" data-cap="After Hours">
+          <img src="assets/images/IMG/club group shot night 3.jpeg" alt="After hours" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">After Hours</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot day 2.jpeg" data-cap="Pre-Match">
+          <img src="assets/images/IMG/club group shot day 2.jpeg" alt="Pre match" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Pre-Match</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club match shot 4.jpeg" data-cap="Game Moment">
+          <img src="assets/images/IMG/club match shot 4.jpeg" alt="Game moment" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Game Moment</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club shirt feature design shot.jpeg" data-cap="Kit Design">
+          <img src="assets/images/IMG/club shirt feature design shot.jpeg" alt="Kit design" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Kit Design</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot night 4.jpeg" data-cap="Late Nights">
+          <img src="assets/images/IMG/club group shot night 4.jpeg" alt="Late nights" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Late Nights</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club match shot 5.jpeg" data-cap="Final Whistle">
+          <img src="assets/images/IMG/club match shot 5.jpeg" alt="Final whistle" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Final Whistle</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club shirt single model.jpeg" data-cap="Jersey Showcase">
+          <img src="assets/images/IMG/club shirt single model.jpeg" alt="Jersey showcase" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Jersey Showcase</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/medal shot.jpeg" data-cap="Well Earned">
+          <img src="assets/images/IMG/medal shot.jpeg" alt="Medal" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Well Earned</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group shot night 5.jpeg" data-cap="Brothers">
+          <img src="assets/images/IMG/club group shot night 5.jpeg" alt="Brothers" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Brothers</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club group photo vintage style.jpeg" data-cap="Founding Season">
+          <img src="assets/images/IMG/club group photo vintage style.jpeg" alt="Founding season" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Founding Season</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/club shirt pose shot.jpeg" data-cap="Match Ready">
+          <img src="assets/images/IMG/club shirt pose shot.jpeg" alt="Match ready" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Match Ready</div></div>
+        </div>
+
+        <div class="masonry-item" data-src="assets/images/IMG/medal shot 2.jpeg" data-cap="Trophy Room">
+          <img src="assets/images/IMG/medal shot 2.jpeg" alt="Trophy room" loading="lazy" />
+          <div class="masonry-overlay"><div class="masonry-caption">Trophy Room</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ VIDEOS ═══ -->
+  <div class="filter-section" id="filter-videos">
+    <div class="video-section">
+      <div class="reveal" style="padding-top:64px;">
+        <span class="label">Club Sessions</span>
+        <h2 class="heading">WATCH US <span class="stroke">PLAY</span></h2>
+      </div>
+      <div class="video-grid reveal">
+
+        <div class="video-item"
+          data-video="assets/images/Boundless Fc club session 1.mp4"
+          data-title="Club Session 1">
+          <img class="video-thumb" src="assets/images/Boundless Fc club session 1 thumbnail.jpeg" alt="Session 1" />
+          <div class="video-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+          <div class="video-duration">Session 1</div>
+          <div class="video-info">
+            <div class="video-title">Boundless FC — Club Session 1</div>
+            <div class="video-meta">Training · 2025</div>
+          </div>
+        </div>
+
+        <div class="video-item"
+          data-video="assets/images/Boundless Fc club session 2.mp4"
+          data-title="Club Session 2">
+          <img class="video-thumb" src="assets/images/Boundless Fc club session 2 thumbnail.jpeg" alt="Session 2" />
+          <div class="video-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+          <div class="video-duration">Session 2</div>
+          <div class="video-info">
+            <div class="video-title">Boundless FC — Club Session 2</div>
+            <div class="video-meta">Match Play · 2025</div>
+          </div>
+        </div>
+
+        <div class="video-item"
+          data-video="assets/images/Boundless Fc club session 3.mp4"
+          data-title="Club Session 3">
+          <img class="video-thumb" src="assets/images/Boundless Fc club session 3 thumbnail.jpeg" alt="Session 3" />
+          <div class="video-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+          <div class="video-duration">Session 3</div>
+          <div class="video-info">
+            <div class="video-title">Boundless FC — Club Session 3</div>
+            <div class="video-meta">Highlights · 2025</div>
+          </div>
+        </div>
+
+        <div class="video-item"
+          data-video="assets/images/Boundless Fc club session 3.mp4"
+          data-title="Club Session 4">
+          <img class="video-thumb" src="assets/images/Boundless Fc club session 4 thumbnail.jpeg" alt="Session 4" />
+          <div class="video-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+          <div class="video-duration">Session 4</div>
+          <div class="video-info">
+            <div class="video-title">Boundless FC — Club Session 4</div>
+            <div class="video-meta">Team Drills · 2025</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAST EVENTS ═══ -->
+  <div class="filter-section" id="filter-events">
+    <div class="events-section">
+      <div class="reveal" style="padding-top:0;">
+        <span class="label">Latest</span>
+        <h2 class="heading">FEATURED <span class="stroke">EVENT</span></h2>
+      </div>
+      <!-- Featured -->
+      <div class="featured-event reveal">
+        <div class="fe-img-wrap">
+          <img src="assets/images/IMG/club match group photo.jpeg" alt="APU Cup" />
+          <div class="fe-tag">Tournament · 2025</div>
+        </div>
+        <div class="fe-body">
+          <div>
+            <div class="fe-meta">March 2025 · APU Sports Complex</div>
+            <h3 class="fe-title">APU INTER-<br><span class="stroke">FACULTY</span><br>CUP 2025</h3>
+            <p class="fe-desc">Our biggest result to date. Boundless FC entered as underdogs with barely a semester of club history behind them — and left as runners-up in APU's most competitive campus tournament. Five matches, eighteen goals scored, a Fair Play Award, and a 1–2 final loss that stung but confirmed something important: <strong>this club belongs at this level</strong>. The experience changed how the squad saw itself and set the ambition that now drives every session and every tournament entry. The cup remains unfinished business — and that's exactly the motivation the club needs heading into 2026.</p>
+            <div class="fe-stats">
+              <div class="fe-stat"><div class="fe-stat-num">5</div><div class="fe-stat-label">Matches</div></div>
+              <div class="fe-stat"><div class="fe-stat-num">2nd</div><div class="fe-stat-label">Position</div></div>
+              <div class="fe-stat"><div class="fe-stat-num">18</div><div class="fe-stat-label">Goals</div></div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      <!-- Event cards -->
+      <div class="event-cards reveal">
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club group shot day 3.jpeg" alt="Training camp" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Jan 2025 · Training</div>
+            <div class="ev-title">PRE-SEASON TRAINING CAMP</div>
+            <p class="ev-desc">Three-day intensive camp covering defensive structure, transitions and team chemistry before the new semester season.</p>
+            <div class="ev-footer"><span class="ev-badge part">Completed</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club match active shot 2.jpeg" alt="Sunway Inv" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Feb 2025 · Tournament</div>
+            <div class="ev-title">SUNWAY FUTSAL INVITATIONAL</div>
+            <p class="ev-desc">An open university invitational against 11 clubs. Boundless FC came home runners-up in our first ever external tournament.</p>
+            <div class="ev-footer"><span class="ev-badge runner">Runner-Up</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club group shot night 6.jpeg" alt="Charity" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Apr 2025 · Community</div>
+            <div class="ev-title">FUTSAL FOR GOOD — CHARITY MATCH</div>
+            <p class="ev-desc">A fundraiser match vs faculty staff raising RM 2,300 for local welfare. Boundless FC took the win and the community's hearts.</p>
+            <div class="ev-footer"><span class="ev-badge win">Champions</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club group photo vintage style 2.jpeg" alt="KL Night" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Jun 2025 · League</div>
+            <div class="ev-title">KL NIGHT FUTSAL LEAGUE</div>
+            <p class="ev-desc">Our debut in a regional league — six match days across Klang Valley. Finished third in our first full competitive season.</p>
+            <div class="ev-footer"><span class="ev-badge part">3rd Place</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club match shot 4.jpeg" alt="Kickoff" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Sep 2025 · Tournament</div>
+            <div class="ev-title">SEASON KICKOFF TOURNAMENT</div>
+            <p class="ev-desc">Start of the 2025/26 season. New members made their debut while senior players led the charge to claim the tournament title.</p>
+            <div class="ev-footer"><span class="ev-badge win">Champions</span></div>
+          </div>
+        </div>
+        <div class="ev-card">
+          <div class="ev-card-img"><img src="assets/images/IMG/club shirt group shot.jpeg" alt="Jersey launch" /></div>
+          <div class="ev-card-body">
+            <div class="ev-meta">Oct 2025 · Club</div>
+            <div class="ev-title">OFFICIAL JERSEY LAUNCH</div>
+            <p class="ev-desc">Unveiling the official Boundless FC kit — black, white and gold. The launch marked a new era of club identity and unity.</p>
+            <div class="ev-footer"><span class="ev-badge part">Club Event</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ACHIEVEMENTS ═══ -->
+  <div class="filter-section" id="filter-achievements">
+    <div class="achieve-section">
+      <div class="reveal" style="padding-top:0;">
+        <span class="label">Honours</span>
+        <h2 class="heading">ACHIEVEMENTS &amp;<br><span class="stroke">CERTIFICATES</span></h2>
+      </div>
+      <div class="cert-grid reveal">
+        <div class="cert-card gold-card">
+          <div class="cert-medal">🥇</div>
+          <div class="cert-name">CHAMPIONS</div>
+          <div class="cert-event">Season Kickoff Tournament · 2025</div>
+          <p class="cert-desc">Boundless FC claimed the inaugural Kickoff title, defeating three opponents without conceding a goal in the final rounds.</p>
+          <div class="cert-year">2025</div>
+        </div>
+        <div class="cert-card silver-card">
+          <div class="cert-medal">🥈</div>
+          <div class="cert-name">RUNNER-UP</div>
+          <div class="cert-event">APU Inter-Faculty Cup · 2025</div>
+          <p class="cert-desc">A remarkable run to the final of APU's flagship tournament — the club's best competitive result since founding.</p>
+          <div class="cert-year">2025</div>
+        </div>
+        <div class="cert-card silver-card">
+          <div class="cert-medal">🥈</div>
+          <div class="cert-name">RUNNER-UP</div>
+          <div class="cert-event">Sunway Futsal Invitational · 2025</div>
+          <p class="cert-desc">Competing against 11 other universities, Boundless FC reached the final in their very first external outing.</p>
+          <div class="cert-year">2025</div>
+        </div>
+        <div class="cert-card bronze-card">
+          <div class="cert-medal">🥉</div>
+          <div class="cert-name">3RD PLACE</div>
+          <div class="cert-event">KL Night Futsal League · 2025</div>
+          <p class="cert-desc">First ever participation in a regional league. Finished third across six match-day round robin fixtures.</p>
+          <div class="cert-year">2025</div>
+        </div>
+        <div class="cert-card gold-card">
+          <div class="cert-medal">🏆</div>
+          <div class="cert-name">FAIR PLAY AWARD</div>
+          <div class="cert-event">APU Inter-Faculty Cup · 2025</div>
+          <p class="cert-desc">Recognised for exemplary sportsmanship and conduct across all five matches of the competition.</p>
+          <div class="cert-year">2025</div>
+        </div>
+        <div class="cert-card" style="border-top-color:var(--white);">
+          <div class="cert-medal">⭐</div>
+          <div class="cert-name">BEST NEW CLUB</div>
+          <div class="cert-event">APU Sports Day Awards · 2024</div>
+          <p class="cert-desc">Recognised by APU Student Affairs as the outstanding new sports club of the 2024 academic year.</p>
+          <div class="cert-year">2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT DETAIL OVERLAY -->
+  <div class="ev-overlay" id="evOverlay">
+    <div class="ev-overlay-backdrop" id="evBackdrop"></div>
+    <div class="ev-overlay-box" id="evBox">
+      <button class="ev-overlay-close" id="evClose">Close ✕</button>
+      <div class="ev-overlay-tag" id="evTag"></div>
+      <div class="ev-overlay-title" id="evTitle"></div>
+      <div class="ev-overlay-meta" id="evMeta"></div>
+      <div class="ev-overlay-body" id="evBody"></div>
+      <div class="ev-overlay-badge-wrap"><span class="ev-overlay-badge" id="evBadge"></span></div>
+    </div>
+  </div>
+
+  <!-- APPLE-STYLE LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+    <div class="lb-content" id="lbContent">
+      <img class="lb-media" id="lbImg" src="" alt="" style="display:none;" />
+      <video class="lb-video" id="lbVideo" controls style="display:none;"></video>
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">BOUNDLESS FC</div>
+        <p class="footer-desc">A futsal community built for those who live and breathe the game. Play without limits.</p>
+        <p class="footer-desc" style="margin-top:10px;">Email: <a href="mailto:boundlesskl@gmail.com" style="color:var(--gold);">boundlesskl@gmail.com</a></p>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul>
+        <li><a href="about.html">About</a></li><li><a href="activities.html">Activities</a></li>
+        <li><a href="events.html">Events</a></li><li><a href="highlights.html">Highlights</a></li>
+        <li><a href="news.html">News</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Community</h4><ul>
+        <li><a href="register.html">Register</a></li><li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="resources.html">Resources</a></li><li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Follow</h4><ul>
+        <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram @boundless_fc</a></li>
+        <li><a href="mailto:boundlesskl@gmail.com">boundlesskl@gmail.com</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Boundless FC</span><span>Futsal Community · Est. 2024</span></div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    /* ── FILTER TABS ── */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterSecs = document.querySelectorAll('.filter-section');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        filterSecs.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('filter-' + btn.dataset.filter).classList.add('active');
+        // re-trigger reveals
+        document.querySelectorAll('#filter-' + btn.dataset.filter + ' .reveal').forEach(el => {
+          el.classList.remove('visible');
+          setTimeout(() => el.classList.add('visible'), 50);
+        });
+        window.scrollTo({ top: document.querySelector('.filter-bar').offsetTop - 10, behavior: 'smooth' });
+      });
+    });
+
+    /* ── LIGHTBOX — separate photo & video pools ── */
+    const lb        = document.getElementById('lightbox');
+    const lbImg     = document.getElementById('lbImg');
+    const lbVideo   = document.getElementById('lbVideo');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbPrevBtn = document.getElementById('lbPrev');
+    const lbNextBtn = document.getElementById('lbNext');
+
+    let photoItems = [];
+    let videoItems = [];
+    let lbIndex    = 0;
+    let lbMode     = 'photo'; // 'photo' | 'video'
+
+    function rebuildPools() {
+      photoItems = [...document.querySelectorAll('.masonry-item')];
+      videoItems = [...document.querySelectorAll('.video-item')];
+    }
+    rebuildPools();
+
+    function showPhoto(index) {
+      lbMode = 'photo';
+      lbIndex = ((index % photoItems.length) + photoItems.length) % photoItems.length;
+      const item = photoItems[lbIndex];
+      lbVideo.pause(); lbVideo.src = ''; lbVideo.style.display = 'none';
+      lbImg.style.display = 'block';
+      lbImg.src = item.dataset.src;
+      lbCaption.textContent = item.dataset.cap || '';
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + photoItems.length;
+      lbPrevBtn.style.display = 'flex';
+      lbNextBtn.style.display = 'flex';
+    }
+
+    function showVideo(index) {
+      lbMode = 'video';
+      lbIndex = ((index % videoItems.length) + videoItems.length) % videoItems.length;
+      const item = videoItems[lbIndex];
+      lbImg.style.display = 'none';
+      lbVideo.style.display = 'block';
+      lbVideo.src = item.dataset.video;
+      lbVideo.play();
+      lbCaption.textContent = item.dataset.title || '';
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + videoItems.length;
+      lbPrevBtn.style.display = 'flex';
+      lbNextBtn.style.display = 'flex';
+    }
+
+    function openLb(index, mode) {
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (mode === 'video') showVideo(index);
+      else showPhoto(index);
+    }
+
+    function closeLb() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      lbVideo.pause(); lbVideo.src = '';
+    }
+
+    function navLb(dir) {
+      if (lbMode === 'video') showVideo(lbIndex + dir);
+      else showPhoto(lbIndex + dir);
+    }
+
+    photoItems.forEach((item, i) => item.addEventListener('click', () => openLb(i, 'photo')));
+    videoItems.forEach((item, i) => item.addEventListener('click', () => openLb(i, 'video')));
+
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbBackdrop').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => navLb(-1));
+    document.getElementById('lbNext').addEventListener('click', () => navLb(1));
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') navLb(-1);
+      if (e.key === 'ArrowRight') navLb(1);
+    });
+
+    // Touch swipe
+    let touchX = null;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) navLb(dx < 0 ? 1 : -1);
+      touchX = null;
+    });
+
+    /* ── EVENT + ACHIEVEMENT OVERLAY ── */
+    const evData = [
+  {title:'PRE-SEASON TRAINING CAMP',tag:'Training · January 2025',meta:'APU Outdoor Pitch · 3 days · All members',badge:'part',badgeText:'Completed',body:'<p><strong>What &amp; When:</strong> A three-day pre-season intensive at the APU outdoor pitch in January 2025, open to all registered members before the semester competition season began.</p><p><strong>What happened:</strong> Sessions covered defensive shape, quick transitions, set-pieces, and team chemistry drills. New recruits trained alongside experienced players for the first time, creating bonds that proved crucial in tournaments months later.</p><p><strong>Why it mattered:</strong> This was the club\'s first ever structured pre-season. It marked the shift from casual pickup to an organised football club — and the discipline built here showed up directly in tournament results.</p>'},
+  {title:'SUNWAY FUTSAL INVITATIONAL',tag:'Tournament · February 2025',meta:'Sunway University · 12 universities competing',badge:'runner',badgeText:'Runner-Up',body:'<p><strong>What:</strong> An open inter-university futsal invitational at Sunway University drawing 12 clubs from across the Klang Valley.</p><p><strong>What happened:</strong> Boundless FC entered as unknowns and progressed through the group stage unbeaten. A tense semi-final was won on a golden goal. The final ended 2–3 against the tournament hosts in a game that could have gone either way.</p><p><strong>Why it mattered:</strong> The club\'s first external tournament. Runner-up on debut against established university programmes put Boundless FC on the regional map and gave the squad confidence that carried straight into the APU Cup.</p>'},
+  {title:'APU INTER-FACULTY CUP',tag:'Tournament · March 2025',meta:'APU Sports Complex · 5 matches played',badge:'runner',badgeText:'Runner-Up',body:'<p><strong>What:</strong> APU\'s flagship inter-faculty futsal tournament — the biggest stage on campus, held at the APU Sports Complex in March 2025.</p><p><strong>What happened:</strong> Three group-stage wins, a quarter-final comeback, a commanding semi-final — and a 1–2 loss in the final against the engineering faculty\'s seasoned squad. The team also earned the tournament\'s <strong>Fair Play Award</strong>, recognised for exemplary conduct across all five games.</p><p><strong>Why it mattered:</strong> Runner-up in the biggest campus tournament in only the club\'s first full semester. This result defined what Boundless FC is: a club that competes, earns respect, and gets back up. The goal for 2026 is unfinished business.</p>'},
+  {title:'FUTSAL FOR GOOD',tag:'Community · April 2025',meta:'APU Sports Complex · Charity fundraiser',badge:'win',badgeText:'Champions',body:'<p><strong>What:</strong> A charity fundraiser match in April 2025 — Boundless FC vs a combined APU faculty &amp; alumni team, with all proceeds going to local welfare programmes.</p><p><strong>What happened:</strong> The match drew the biggest crowd the club had seen. Boundless FC won 5–2, but the scoreline was secondary to what the day represented. The event raised <strong>RM 2,300</strong>, donated in full to the chosen charity on match day itself.</p><p><strong>Why it mattered:</strong> Boundless FC proved it is more than a sports club — it is a community that gives back. The goodwill generated opened sponsorship conversations and cemented the club\'s reputation across the entire APU campus.</p>'},
+  {title:'KL NIGHT FUTSAL LEAGUE',tag:'League · June 2025',meta:'Multiple venues, Klang Valley · 6 match days',badge:'part',badgeText:'3rd Place',body:'<p><strong>What:</strong> Boundless FC\'s debut in a regional competitive league — six Friday nights, eight teams, full round-robin format across multiple indoor courts in the Klang Valley.</p><p><strong>What happened:</strong> Four wins, two losses. Third place overall. Both losses came against teams with two or more seasons of league experience. The wins were convincing and came with clean sheets.</p><p><strong>Why it mattered:</strong> Leagues test consistency in a way tournaments cannot. Finishing third from eight on debut gave the management team real data on squad depth, stamina and week-to-week standards. Season 2 is already being planned around what was learned here.</p>'},
+  {title:'SEASON KICKOFF',tag:'Tournament · September 2025',meta:'APU Sports Complex · Season opener',badge:'win',badgeText:'Champions',body:'<p><strong>What:</strong> An in-house season kickoff tournament at the start of the 2025/26 semester — a mini round-robin to open the new season and integrate fresh recruits.</p><p><strong>What happened:</strong> Three wins, zero goals conceded. New intake players contributed goals and clean defensive displays alongside the senior squad. The club went home with the title and with the belief that this season would be even bigger than the last.</p><p><strong>Why it mattered:</strong> It showed that the standard doesn\'t drop with new faces — it rises. The squad had grown from a group of passionate players into a functioning football programme with depth, habits, and expectations.</p>'},
+  {title:'OFFICIAL JERSEY LAUNCH',tag:'Club Event · October 2025',meta:'APU Campus · Members-only launch evening',badge:'part',badgeText:'Club Event',body:'<p><strong>What:</strong> The official unveiling of the Boundless FC club kit — the black, white and gold jersey — at a members-only evening on the APU campus in October 2025.</p><p><strong>What happened:</strong> Members gathered for the reveal, a Q&amp;A with the committee, and the announcement of the 2025/26 competition calendar. Kit photos from the launch became the most-shared content on the club\'s Instagram to date.</p><p><strong>Why it mattered:</strong> A kit is identity. This launch drew the line between Boundless FC as a pickup group and Boundless FC as a recognised football club with a brand, an aesthetic, and a shirt worth being proud to wear. It changed how members carried themselves — on and off the pitch.</p>'},
+];
+
+    const achievData = [
+  {title:'Champions',tag:'Season Kickoff Tournament · 2025',meta:'APU Sports Complex · September 2025',badge:'win',badgeText:'🥇 Champions',body:'<p>Boundless FC opened the 2025/26 season with a clean sweep — three wins from three, not a single goal conceded. The squad\'s defensive organisation and counter-attacking speed directly traced back to pre-season training work.</p><p>This was the first outright title the club had ever won. It set a new internal standard: <strong>we are here to win, and we expect to win.</strong></p>'},
+  {title:'Runner-Up',tag:'APU Inter-Faculty Cup · 2025',meta:'APU Sports Complex · March 2025',badge:'runner',badgeText:'🥈 Runner-Up',body:'<p>Five matches. One final. The most competitive environment a Boundless FC squad had ever faced. The run included upsets over more experienced faculty teams — and the final was a 1–2 loss that felt closer than the scoreline suggests.</p><p>Finishing as runners-up in the biggest campus tournament in the club\'s first semester remains the defining result in Boundless FC history. <strong>The trophy will come.</strong></p>'},
+  {title:'Runner-Up',tag:'Sunway Futsal Invitational · 2025',meta:'Sunway University · February 2025',badge:'runner',badgeText:'🥈 Runner-Up',body:'<p>The club\'s first external tournament. Twelve universities. No seedings, no reputation — and yet a golden-goal semi-final win and a narrow final defeat later, Boundless FC had announced itself to the wider student futsal community.</p><p><strong>Nobody knew who Boundless FC was at the start of that day. Everyone did by the end of it.</strong></p>'},
+  {title:'3rd Place',tag:'KL Night Futsal League · 2025',meta:'Various venues, Klang Valley · June 2025',badge:'part',badgeText:'🥉 3rd Place',body:'<p>Six Friday nights. Eight teams. A full league format that tested consistency and depth in a way tournaments cannot. Four wins, two losses — third place from eight in the club\'s debut league campaign.</p><p>Both losses came against teams with multiple seasons of league experience. The four wins were convincing. <strong>A strong baseline to build Season 2 around.</strong></p>'},
+  {title:'Fair Play Award',tag:'APU Inter-Faculty Cup · 2025',meta:'APU Sports Complex · March 2025',badge:'win',badgeText:'🏆 Fair Play',body:'<p>Awarded by the tournament committee to the team that best demonstrated sportsmanship and respect. Boundless FC received it after five competitive games with zero yellow cards, multiple instances of helping injured opponents, and warm conduct with every team they faced.</p><p>Winning on the pitch matters. <strong>How you win matters more.</strong></p>'},
+  {title:'Best New Club',tag:'APU Sports Day Awards · 2024',meta:'APU Campus · Academic Year 2024',badge:'win',badgeText:'⭐ Best New Club',body:'<p>Recognised by APU Student Affairs as the standout new sports club of the 2024 academic year — based on membership growth, event participation, community impact and overall conduct.</p><p>Boundless FC had been active for less than a full semester when the award was announced. <strong>From zero to Best New Club in under a year.</strong></p>'},
+];
+
+
+    const evOverlay = document.getElementById('evOverlay');
+    function openEvOverlay(data) {
+      document.getElementById('evTag').textContent = data.tag || '';
+      document.getElementById('evTitle').textContent = data.title || '';
+      document.getElementById('evMeta').textContent = data.meta || '';
+      document.getElementById('evBody').innerHTML = data.body || '';
+      const badge = document.getElementById('evBadge');
+      badge.className = 'ev-overlay-badge ' + (data.badge || 'part');
+      badge.textContent = data.badgeText || '';
+      evOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeEvOverlay() {
+      evOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('evClose').addEventListener('click', closeEvOverlay);
+    document.getElementById('evBackdrop').addEventListener('click', closeEvOverlay);
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && evOverlay.classList.contains('open')) closeEvOverlay(); });
+
+    // Wire event cards
+    document.querySelectorAll('.ev-card').forEach((card, i) => {
+      if (evData[i]) card.addEventListener('click', () => openEvOverlay(evData[i]));
+    });
+
+    // Wire achievement cards
+    document.querySelectorAll('.cert-card').forEach((card, i) => {
+      if (achievData[i]) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => openEvOverlay(achievData[i]));
+      }
+    });
+
+  </script>
+</body>
+</html>

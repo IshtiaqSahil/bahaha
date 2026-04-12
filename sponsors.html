@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsors — BOUNDLESS FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Barlow:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── FLOATING PARTICLES ── */
+    #particles-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
+    }
+
+    .sponsors-content { position: relative; z-index: 1; }
+
+    /* ── HERO BAND ── */
+    .sp-hero {
+      min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 var(--pad) 80px; position: relative; overflow: hidden;
+    }
+    .sp-hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/images/IMG/club shirt feature design shot.jpeg') center/cover no-repeat;
+      filter: brightness(0.18) saturate(0.6);
+    }
+    .sp-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(252,194,0,0.06) 0%, transparent 60%);
+    }
+    .sp-hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .sp-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 14vw, 160px);
+      line-height: 0.88; letter-spacing: 2px; margin-bottom: 28px;
+    }
+    .sp-hero-title .stroke { -webkit-text-stroke: 1px var(--white); color: transparent; }
+    .sp-hero-sub {
+      font-family: var(--font-cond); font-size: 14px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 40px;
+    }
+    .sp-scroll-hint {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gray);
+      display: flex; align-items: center; gap: 12px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+    /* ── REACH NUMBERS BAR ── */
+    .reach-bar {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      background: var(--gold);
+    }
+    .reach-item {
+      padding: 40px 32px; text-align: center;
+      border-right: 1px solid rgba(0,0,0,0.15);
+      position: relative; overflow: hidden;
+    }
+    .reach-item::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.3s;
+    }
+    .reach-item:hover::before { background: rgba(255,255,255,0.08); }
+    .reach-item:last-child { border-right: none; }
+    .reach-num {
+      font-family: var(--font-display); font-size: 60px; line-height: 1; color: var(--black);
+      transition: transform 0.4s;
+    }
+    .reach-item:hover .reach-num { transform: scale(1.07); }
+    .reach-label {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(0,0,0,0.6); margin-top: 6px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .sp-section { padding: 96px var(--pad); }
+
+    /* ── TIER LABEL ── */
+    .tier-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 48px;
+    }
+    .tier-badge {
+      padding: 4px 14px; border: 1px solid; font-size: 10px; letter-spacing: 2px;
+    }
+    .tier-badge.gold { border-color: var(--gold); color: var(--gold); }
+    .tier-badge.silver { border-color: #9b9b9b; color: #9b9b9b; }
+    .tier-badge.bronze { border-color: #a0522d; color: #a0522d; }
+    .tier-badge.partner { border-color: var(--gray); color: var(--gray); }
+
+    /* ── APU HERO CARD ── */
+    .apu-card {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--gold);
+      overflow: hidden; position: relative;
+    }
+    .apu-card-visual {
+      position: relative; min-height: 480px; overflow: hidden;
+    }
+    .apu-card-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.5) sepia(0.2);
+      transition: transform 0.8s;
+    }
+    .apu-card:hover .apu-card-visual img { transform: scale(1.05); }
+    .apu-card-visual-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent, rgba(10,10,10,0.3));
+    }
+    .apu-wordmark {
+      position: absolute; bottom: 32px; left: 32px;
+      font-family: var(--font-display); font-size: 80px; letter-spacing: 8px;
+      color: var(--gold); line-height: 1;
+      text-shadow: 0 0 60px rgba(252,194,0,0.4);
+    }
+    .apu-card-body {
+      background: #080808; padding: 56px 52px;
+      display: flex; flex-direction: column; justify-content: center;
+      border-left: 3px solid var(--gold);
+    }
+    .apu-tier-label {
+      font-family: var(--font-cond); font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .apu-name {
+      font-family: var(--font-display); font-size: clamp(36px,5vw,60px);
+      letter-spacing: 2px; line-height: 0.95; margin-bottom: 24px;
+    }
+    .apu-desc {
+      font-size: 15px; color: var(--gray); line-height: 1.85; margin-bottom: 20px;
+    }
+    .apu-motto {
+      font-family: var(--font-display); font-size: 22px; letter-spacing: 2px;
+      color: var(--gold); margin-bottom: 32px; font-style: italic;
+    }
+
+    /* ── VIDA CARD ── */
+    .vida-section { background: #080808; }
+    .vida-card {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line); overflow: hidden;
+    }
+    .vida-body { padding: 56px 52px; display: flex; flex-direction: column; justify-content: center; }
+    .vida-visual {
+      position: relative; min-height: 420px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vida-bg {
+      position: absolute; inset: 0;
+      background: url('assets/images/IMG/club group shot night 3.jpeg') center/cover no-repeat;
+      filter: brightness(0.25);
+    }
+    .vida-logo-art {
+      position: relative; z-index: 2; text-align: center;
+    }
+    .vida-wordmark {
+      font-family: var(--font-display); font-size: 100px; letter-spacing: 12px;
+      color: var(--white); display: block; line-height: 1;
+    }
+    .vida-tagline {
+      font-family: var(--font-cond); font-size: 14px; letter-spacing: 6px; text-transform: uppercase;
+      color: var(--gold); margin-top: 12px; display: block;
+    }
+    /* Animated rings */
+    .vida-rings {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .vida-ring {
+      position: absolute; border-radius: 50%; border: 1px solid rgba(252,194,0,0.15);
+      animation: ring-expand 4s ease-in-out infinite;
+    }
+    .vida-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+    .vida-ring:nth-child(2) { width: 320px; height: 320px; animation-delay: 1s; }
+    .vida-ring:nth-child(3) { width: 440px; height: 440px; animation-delay: 2s; }
+    @keyframes ring-expand {
+      0% { opacity: 0.5; transform: scale(0.8); }
+      50% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+    .vida-tier { font-family: var(--font-cond); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #9b9b9b; margin-bottom: 16px; }
+    .vida-name { font-family: var(--font-display); font-size: clamp(36px,5vw,60px); letter-spacing: 2px; line-height: 0.95; margin-bottom: 24px; }
+    .vida-desc { font-size: 15px; color: var(--gray); line-height: 1.85; margin-bottom: 20px; }
+    .vida-motto { font-family: var(--font-display); font-size: 20px; letter-spacing: 2px; color: var(--white); opacity: 0.5; margin-bottom: 32px; }
+
+    /* ── BRONZE GRID ── */
+    .bronze-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); }
+    .bronze-card {
+      background: #0a0a0a; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: background 0.25s;
+    }
+    .bronze-card:hover { background: #111; }
+    .bronze-visual {
+      height: 180px; position: relative; overflow: hidden;
+    }
+    .bronze-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.4) grayscale(0.5);
+      transition: 0.5s;
+    }
+    .bronze-card:hover .bronze-visual img { filter: brightness(0.5) grayscale(0); }
+    .bronze-wm {
+      position: absolute; bottom: 16px; left: 20px;
+      font-family: var(--font-display); font-size: 32px; letter-spacing: 4px; color: var(--white);
+    }
+    .bronze-body { padding: 28px 28px 32px; flex: 1; display: flex; flex-direction: column; }
+    .bronze-tier { font-family: var(--font-cond); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #a0522d; margin-bottom: 8px; }
+    .bronze-name { font-family: var(--font-display); font-size: 24px; letter-spacing: 1px; margin-bottom: 10px; }
+    .bronze-desc { font-size: 13px; color: var(--gray); line-height: 1.7; flex: 1; }
+    .bronze-motto { font-size: 12px; color: var(--gold); margin-top: 12px; font-style: italic; }
+
+    /* ── PARTNERS ROW ── */
+    .partner-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); }
+    .partner-card {
+      background: #0a0a0a; padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: background 0.2s;
+    }
+    .partner-card:hover { background: #111; }
+    .partner-mark { font-family: var(--font-display); font-size: 20px; letter-spacing: 3px; color: var(--gold); }
+    .partner-type { font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #444; }
+    .partner-desc { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+    /* ── BECOME A SPONSOR ── */
+    .become-section { padding: 0 var(--pad) 96px; }
+    .become-card {
+      border: 1px solid var(--line); padding: 72px 64px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .become-card::before {
+      content: 'SPONSOR'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 160px; letter-spacing: 8px;
+      color: rgba(255,255,255,0.02); pointer-events: none; white-space: nowrap;
+    }
+    .become-title { font-family: var(--font-display); font-size: clamp(40px,5vw,64px); line-height: 0.92; letter-spacing: 1.5px; }
+    .become-title .stroke { -webkit-text-stroke: 1px var(--white); color: transparent; }
+    .become-body p { font-size: 15px; color: var(--gray); line-height: 1.85; margin-bottom: 16px; }
+    .tiers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); margin-bottom: 32px; }
+    .tier-item { background: #0d0d0d; padding: 18px 20px; }
+    .ti-name { font-family: var(--font-cond); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .ti-name.gold { color: var(--gold); }
+    .ti-name.silver { color: #9b9b9b; }
+    .ti-name.bronze { color: #a0522d; }
+    .ti-name.partner { color: var(--gray); }
+    .ti-price { font-family: var(--font-display); font-size: 22px; letter-spacing: 1px; }
+    .ti-perks { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+    /* Responsive */
+    @media (max-width:1024px) {
+      .apu-card, .vida-card { grid-template-columns: 1fr; }
+      .apu-card-body, .vida-body { padding: 36px 32px; }
+      .apu-card-visual, .vida-visual { min-height: 280px; }
+      .bronze-grid { grid-template-columns: 1fr 1fr; }
+      .partner-grid { grid-template-columns: 1fr 1fr; }
+      .become-card { grid-template-columns: 1fr; gap: 40px; padding: 48px 32px; }
+      .reach-bar { grid-template-columns: 1fr 1fr; }
+      .sp-section { padding: 72px var(--pad); }
+      .become-section { padding: 0 var(--pad) 72px; }
+    }
+    @media (max-width:640px) {
+      .bronze-grid { grid-template-columns: 1fr; }
+      .partner-grid { grid-template-columns: 1fr 1fr; }
+      .tiers-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">BOUNDLESS FC</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+    <a href="#" class="nav-join open-login" data-tab="register">Join</a>
+  </nav>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="sponsors-content">
+
+    <!-- HERO -->
+    <section class="sp-hero">
+      <div class="sp-hero-bg"></div>
+      <div class="sp-hero-overlay"></div>
+      <div class="sp-hero-content reveal">
+        <p class="sp-hero-sub">Sponsors &amp; Partners</p>
+        <h1 class="sp-hero-title">
+          BACKED<br>BY THE<br><span class="stroke">BEST</span>
+        </h1>
+        <div class="sp-scroll-hint">▼ &nbsp; Meet our supporters</div>
+      </div>
+    </section>
+
+    <!-- REACH NUMBERS -->
+    <div class="reach-bar reveal">
+      <div class="reach-item">
+        <div class="reach-num" data-count="120">120</div>
+        <div class="reach-label">Active Members</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-num" data-count="8">8</div>
+        <div class="reach-label">Events Per Year</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-num" data-count="3">3</div>
+        <div class="reach-label">Tournaments Hosted</div>
+      </div>
+      <div class="reach-item">
+        <div class="reach-num" data-count="5000">5K</div>
+        <div class="reach-label">Social Reach</div>
+      </div>
+    </div>
+
+    <hr class="rule" />
+
+    <!-- APU — TITLE SPONSOR -->
+    <section class="sp-section">
+      <div class="reveal">
+        <div class="tier-tag"><span class="tier-badge gold">Gold</span> Title Sponsor</div>
+      </div>
+      <div class="apu-card reveal">
+        <div class="apu-card-visual">
+          <img src="assets/images/IMG/club group shot day 1.jpeg" alt="APU Sponsor" />
+          <div class="apu-card-visual-overlay"></div>
+          <img src="assets/images/APU_Logo.png" alt="APU Logo" style="width:180px;opacity:0.95;filter:drop-shadow(0 0 24px rgba(252,194,0,0.3))" />
+        </div>
+        <div class="apu-card-body">
+          <div class="apu-tier-label">⬡ Gold Sponsor · Title Partner · Est. 2024</div>
+          <div class="apu-name">ASIA PACIFIC<br>UNIVERSITY</div>
+          <div class="apu-motto">"Where Excellence Meets Innovation"</div>
+          <p class="apu-desc">Asia Pacific University of Technology &amp; Innovation (APU) is the founding sponsor and home institution of Boundless FC. APU's unwavering support provides our club with world-class facilities, administrative backing, and the campus platform that makes every session, tournament, and event possible.</p>
+          <p class="apu-desc" style="margin-bottom:32px;">As one of Malaysia's top-ranked universities, APU champions student wellbeing and extra-curricular excellence — and Boundless FC is a proud product of that vision.</p>
+          <a href="https://www.apu.edu.my" target="_blank" class="btn-gold" style="font-size:11px;padding:12px 32px;letter-spacing:2px;">Visit apu.edu.my →</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- VIDA — SILVER SPONSOR -->
+    <section class="sp-section vida-section">
+      <div class="reveal">
+        <div class="tier-tag"><span class="tier-badge silver">Silver</span> Official Drinks Sponsor</div>
+      </div>
+      <div class="vida-card reveal">
+        <div class="vida-body">
+          <div class="vida-tier">⬡ Silver Sponsor · Official Hydration Partner</div>
+          <div class="vida-name">VIDA WATER</div>
+          <div class="vida-motto">"Drink Life. Play Boundless."</div>
+          <p class="vida-desc">Vida Malaysia is our official hydration partner, keeping every Boundless FC player fuelled and refreshed through every training session, casual pickup, and competitive match day. Known for their premium drinking water and lifestyle beverages, Vida sources from pristine Malaysian highland springs, representing purity and performance — values that align perfectly with our club.</p>
+          <p class="vida-desc" style="margin-bottom:32px;">Their support goes beyond just the pitch — Vida has been instrumental in sponsoring our match day refreshments, tournament supplies, and member welcome packs since our founding season.</p>
+          <a href="https://vidaworld.com.my" target="_blank" class="btn-line">vidaworld.com.my →</a>
+        </div>
+        <div class="vida-visual">
+          <div class="vida-bg"></div>
+          <div class="vida-rings">
+            <div class="vida-ring"></div>
+            <div class="vida-ring"></div>
+            <div class="vida-ring"></div>
+          </div>
+          <div class="vida-logo-art">
+            <span class="vida-wordmark">VIDA</span>
+            <span class="vida-tagline">Pure · Natural · Refreshing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- BRONZE SPONSORS -->
+    <section class="sp-section">
+      <div class="reveal">
+        <div class="tier-tag"><span class="tier-badge bronze">Bronze</span> Club Sponsors</div>
+      </div>
+      <div class="bronze-grid reveal">
+        <div class="bronze-card">
+          <div class="bronze-visual">
+            <img src="assets/images/IMG/club shirt lay down shot.jpeg" alt="Decathlon" />
+            <div class="bronze-wm">DECA</div>
+          </div>
+          <div class="bronze-body">
+            <div class="bronze-tier">⬡ Bronze Sponsor · Equipment Partner</div>
+            <div class="bronze-name">DECATHLON</div>
+            <p class="bronze-desc">Decathlon supplies our members with affordable, high-quality futsal footwear, bibs, and training gear. Their commitment to making sport accessible to everyone mirrors our own open-door philosophy at Boundless FC.</p>
+            <div class="bronze-motto">"Sport for All"</div>
+          </div>
+        </div>
+        <div class="bronze-card">
+          <div class="bronze-visual">
+            <img src="assets/images/IMG/club group shot night 5.jpeg" alt="Sports Planet" />
+            <div class="bronze-wm">SP</div>
+          </div>
+          <div class="bronze-body">
+            <div class="bronze-tier">⬡ Bronze Sponsor · Venue Partner</div>
+            <div class="bronze-name">SPORTS PLANET</div>
+            <p class="bronze-desc">Sports Planet is our primary venue partner, providing premium futsal courts at discounted rates for all Boundless FC weekly sessions and private bookings. Their facilities are the backbone of our weekly calendar.</p>
+            <div class="bronze-motto">"Play More, Pay Less"</div>
+          </div>
+        </div>
+        <div class="bronze-card">
+          <div class="bronze-visual">
+            <img src="assets/images/IMG/club match group photo.jpeg" alt="Sondico" />
+            <div class="bronze-wm">SOND</div>
+          </div>
+          <div class="bronze-body">
+            <div class="bronze-tier">⬡ Bronze Sponsor · Kit Partner</div>
+            <div class="bronze-name">SONDICO</div>
+            <p class="bronze-desc">Sondico provides the official Boundless FC match kits and training apparel. Our iconic black, white, and gold jersey — worn with pride at every competitive event — is a Sondico design exclusive to our club.</p>
+            <div class="bronze-motto">"Built for the Game"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- PARTNERS -->
+    <section class="sp-section" style="padding-top:64px;">
+      <div class="reveal">
+        <div class="tier-tag"><span class="tier-badge partner">Partners</span> Community Partners</div>
+      </div>
+      <div class="partner-grid reveal">
+        <div class="partner-card">
+          <div class="partner-mark">APU SA</div>
+          <div class="partner-type">Student Affairs Office</div>
+          <p class="partner-desc">Official campus affairs partner supporting event approvals, logistics and student welfare for all Boundless FC activities.</p>
+        </div>
+        <div class="partner-card">
+          <div class="partner-mark">FUTSAL MY</div>
+          <div class="partner-type">Governing Body</div>
+          <p class="partner-desc">Affiliated with the national futsal body for access to official competitions, certified referees, and league registrations.</p>
+        </div>
+        <div class="partner-card">
+          <div class="partner-mark">CAMPUS TV</div>
+          <div class="partner-type">Media Partner</div>
+          <p class="partner-desc">Media coverage, live streaming and photography for Boundless FC championship events, tournaments and club highlights.</p>
+        </div>
+        <div class="partner-card">
+          <div class="partner-mark">SPRITZER</div>
+          <div class="partner-type">Event Hydration</div>
+          <p class="partner-desc">Providing mineral water for all Boundless FC large-scale events, tournament days and club open days throughout the year.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- BECOME A SPONSOR -->
+    <div class="become-section">
+      <div class="become-card reveal">
+        <div>
+          <p class="label">Get Involved</p>
+          <h2 class="become-title">BACK THE<br><span class="stroke">MOVEMENT</span></h2>
+        </div>
+        <div class="become-body">
+          <p>Boundless FC is a fast-growing student futsal community with a passionate membership base, strong APU campus presence, and an expanding social reach. Sponsoring us puts your brand at the heart of student sports culture in Malaysia.</p>
+          <p>We offer flexible tiers designed to match your goals — from jersey branding and naming rights to digital features and booth activations at our events.</p>
+          <div class="tiers-grid">
+            <div class="tier-item">
+              <div class="ti-name gold">Gold</div>
+              <div class="ti-price">RM 5,000+</div>
+              <div class="ti-perks">Jersey front · Naming rights · Full digital</div>
+            </div>
+            <div class="tier-item">
+              <div class="ti-name silver">Silver</div>
+              <div class="ti-price">RM 2,000+</div>
+              <div class="ti-perks">Jersey sleeve · Event branding · Social posts</div>
+            </div>
+            <div class="tier-item">
+              <div class="ti-name bronze">Bronze</div>
+              <div class="ti-price">RM 800+</div>
+              <div class="ti-perks">Event booth · Social mention · Logo on site</div>
+            </div>
+            <div class="tier-item">
+              <div class="ti-name partner">Partner</div>
+              <div class="ti-price">Custom</div>
+              <div class="ti-perks">Tailored to your brand goals</div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-gold" style="font-size:11px;padding:14px 40px;letter-spacing:2.5px;">Get in Touch →</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sponsors-content -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">BOUNDLESS FC</div>
+        <p class="footer-desc">A futsal community built for those who live and breathe the game. Play without limits.</p>
+        <p class="footer-desc" style="margin-top:10px;">Email: <a href="mailto:boundlesskl@gmail.com" style="color:var(--gold);">boundlesskl@gmail.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="activities.html">Activities</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="highlights.html">Highlights</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram @boundless_fc</a></li>
+          <li><a href="mailto:boundlesskl@gmail.com">boundlesskl@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Boundless FC</span>
+      <span>Futsal Community · Est. 2024</span>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    /* ── Particle canvas ── */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, pts = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 60; i++) {
+      pts.push({
+        x: Math.random() * 1920, y: Math.random() * 1080,
+        r: Math.random() * 1.5 + 0.3,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        a: Math.random()
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(252,194,0,${p.a * 0.6})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    /* ── Counter animation ── */
+    function animateCount(el) {
+      const target = parseInt(el.dataset.count);
+      const suffix = target >= 1000 ? 'K+' : (target > 10 ? '+' : '');
+      const displayTarget = target >= 1000 ? Math.floor(target / 1000) : target;
+      let current = 0;
+      const inc = displayTarget / 40;
+      const timer = setInterval(() => {
+        current = Math.min(current + inc, displayTarget);
+        el.textContent = Math.floor(current) + suffix;
+        if (current >= displayTarget) clearInterval(timer);
+      }, 30);
+    }
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.currentTarget.querySelectorAll('[data-count]').forEach(animateCount);
+          countObs.unobserve(e.currentTarget);
+        }
+      });
+    });
+    document.querySelector('.reach-bar') && countObs.observe(document.querySelector('.reach-bar'));
+  </script>
+</body>
+</html>
