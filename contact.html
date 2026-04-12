@@ -205,23 +205,24 @@
 </head>
 <body>
 
-  <!-- NAV -->
+    <!-- NAV -->
   <nav id="navbar">
     <a href="index.html" class="nav-logo">BOUNDLESS FC</a>
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
       <li><a href="activities.html">Activities</a></li>
-      <li><a href="event.html">Events</a></li>
-      <li><a href="highlight.html">Highlights</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
       <li><a href="news.html">News</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
-    <a href="register.html" class="nav-join">Join</a>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+    <a href="#" class="nav-join open-login" data-tab="register">Join</a>
   </nav>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1800&q=80');"></div>
+    <div class="page-hero-bg" style="background-image: url('assets/images/IMG/club group shot night 5.jpeg');"></div>
     <div class="page-hero-content">
       <p class="page-hero-label">Boundless FC · Get In Touch</p>
       <h1 class="page-hero-title">CONTACT<br><span class="stroke">US</span></h1>
@@ -238,19 +239,39 @@
     </div>
     <div class="info-cards reveal">
       <div class="info-card">
-        <div class="info-card-icon">📍</div>
+        <div class="info-card-icon site-icon-wrap">
+  <span class="site-icon" style="color:var(--gold)">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+      <circle cx="12" cy="9" r="2.5"/>
+    </svg>
+  </span>
+</div>
         <div class="info-card-label">Main Venue</div>
         <div class="info-card-value">Sports Planet Shah Alam</div>
         <div class="info-card-sub">Persiaran Kayangan, Seksyen 7,<br>40000 Shah Alam, Selangor</div>
       </div>
       <div class="info-card">
-        <div class="info-card-icon">✉️</div>
+        <div class="info-card-icon site-icon-wrap">
+  <span class="site-icon" style="color:var(--gold)">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="M2 7l10 7 10-7"/>
+    </svg>
+  </span>
+</div>
         <div class="info-card-label">Email</div>
-        <div class="info-card-value"><a href="mailto:hello@boundlessfc.my">hello@boundlessfc.my</a></div>
+        <div class="info-card-value"><a href="/cdn-cgi/l/email-protection#3a58554f545e565f494951567a5d575b535614595557"><span class="__cf_email__" data-cfemail="54363b213a30383127273f38143339353d387a373b39">[email&#160;protected]</span></a></div>
         <div class="info-card-sub">We respond within 1–2 working days.</div>
       </div>
       <div class="info-card">
-        <div class="info-card-icon">💬</div>
+        <div class="info-card-icon site-icon-wrap">
+  <span class="site-icon" style="color:var(--gold)">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </span>
+</div>
         <div class="info-card-label">WhatsApp</div>
         <div class="info-card-value"><a href="https://wa.me/60123456789">+60 12-345 6789</a></div>
         <div class="info-card-sub">Quickest way to reach us. Available Mon–Fri, 10AM–8PM.</div>
@@ -325,8 +346,8 @@
         </div>
 
         <div class="form-submit-row">
-          <button class="form-submit" id="submitBtn">Send Message</button>
-          <p class="form-note">We'll get back to you within<br>1–2 working days.</p>
+          <button class="form-submit" id="submitBtn" type="button">Send Message</button>
+          <p class="form-note">Replies sent to <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b59544e555f575e484850577b5c565a525715585456">[email&#160;protected]</a></strong><br>within 1–2 working days.</p>
         </div>
       </div>
 
@@ -345,9 +366,8 @@
 
       <div class="sidebar-block">
         <div class="sidebar-block-label">Location</div>
-        <div class="map-placeholder">
-          <div class="map-placeholder-icon">🗺️</div>
-          <div class="map-placeholder-text">Sports Planet Shah Alam</div>
+        <div style="overflow:hidden;border:1px solid var(--line);margin-bottom:14px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d994.0508601983416!2d101.69219085963587!3d3.056489974314758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4a96ec6bbd3f%3A0x311a4e1c67577570!2sFutsal%20Court!5e0!3m2!1sen!2smy!4v1775750139302!5m2!1sen!2smy" width="100%" height="220" style="border:0;display:block;filter:none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <p class="map-address">Persiaran Kayangan, Seksyen 7,<br>40000 Shah Alam, Selangor, Malaysia</p>
       </div>
@@ -391,9 +411,9 @@
             <span>WhatsApp</span>
             <span>Chat Now →</span>
           </a>
-          <a href="mailto:hello@boundlessfc.my" class="social-link">
+          <a href="/cdn-cgi/l/email-protection#aeccc1dbc0cac2cbddddc5c2eec9c3cfc7c280cdc1c3" class="social-link">
             <span>Email</span>
-            <span>hello@boundlessfc.my →</span>
+            <span><span class="__cf_email__" data-cfemail="8eece1fbe0eae2ebfdfde5e2cee9e3efe7e2a0ede1e3">[email&#160;protected]</span> →</span>
           </a>
         </div>
       </div>
@@ -408,28 +428,30 @@
     </aside>
   </div>
 
-  <!-- FOOTER -->
+    <!-- FOOTER -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">BOUNDLESS FC</div>
         <p class="footer-desc">A futsal community built for those who live and breathe the game. Play without limits.</p>
+        <p class="footer-desc" style="margin-top:10px;">Email: <a href="/cdn-cgi/l/email-protection#65070a100b01090016160e09250208040c094b060a08" style="color:var(--gold);"><span class="__cf_email__" data-cfemail="bddfd2c8d3d9d1d8ceced6d1fddad0dcd4d193ded2d0">[email&#160;protected]</span></a></p>
       </div>
       <div class="footer-col">
         <h4>Pages</h4>
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="activities.html">Activities</a></li>
-          <li><a href="event.html">Events</a></li>
-          <li><a href="highlight.html">Highlights</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="highlights.html">Highlights</a></li>
           <li><a href="news.html">News</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Community</h4>
         <ul>
-          <li><a href="register.html">Join Us</a></li>
+          <li><a href="register.html">Register</a></li>
           <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="resources.html">Resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -437,107 +459,22 @@
       <div class="footer-col">
         <h4>Follow</h4>
         <ul>
-          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram</a></li>
+          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram @boundless_fc</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#d5b7baa0bbb1b9b0a6a6beb995b2b8b4bcb9fbb6bab8"><span class="__cf_email__" data-cfemail="4c2e2339222820293f3f27200c2b212d2520622f2321">[email&#160;protected]</span></a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 Boundless FC</span>
-      <span>Futsal Community</span>
+      <span>Futsal Community · Est. 2024</span>
     </div>
   </footer>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/js/shared.js"></script>
 
-  <script>
-    // Navbar scroll
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- Contact page logic -->
+  <script src="js/contact.js"></script>
 
-    // Scroll reveal
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    // Topic chips
-    let selectedTopic = '';
-    document.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-        chip.classList.add('selected');
-        selectedTopic = chip.dataset.topic;
-      });
-    });
-
-    // Character count
-    const msgInput = document.getElementById('message');
-    const charDisplay = document.getElementById('charDisplay');
-    const MAX_CHARS = 500;
-    msgInput.addEventListener('input', () => {
-      const len = msgInput.value.length;
-      charDisplay.textContent = len + ' / ' + MAX_CHARS;
-      charDisplay.className = 'char-count';
-      if (len > MAX_CHARS * 0.9) charDisplay.classList.add('warn');
-      if (len > MAX_CHARS) charDisplay.classList.add('over');
-    });
-
-    // Form validation & submit
-    document.getElementById('submitBtn').addEventListener('click', () => {
-      let valid = true;
-
-      const fields = [
-        { id: 'fname', errId: 'fnameErr', check: v => v.trim().length > 0 },
-        { id: 'lname', errId: 'lnameErr', check: v => v.trim().length > 0 },
-        { id: 'email', errId: 'emailErr', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
-        { id: 'message', errId: 'messageErr', check: v => v.trim().length >= 10 && v.trim().length <= MAX_CHARS },
-      ];
-
-      fields.forEach(({ id, errId, check }) => {
-        const input = document.getElementById(id);
-        const err = document.getElementById(errId);
-        const val = input.value;
-        if (!check(val)) {
-          input.classList.add('error');
-          err.style.display = 'block';
-          valid = false;
-        } else {
-          input.classList.remove('error');
-          err.style.display = 'none';
-        }
-      });
-
-      if (valid) {
-        document.getElementById('contactForm').style.display = 'none';
-        document.getElementById('formSuccess').style.display = 'block';
-      }
-    });
-
-    // Reset form
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      document.getElementById('contactForm').style.display = 'block';
-      document.getElementById('formSuccess').style.display = 'none';
-      document.getElementById('fname').value = '';
-      document.getElementById('lname').value = '';
-      document.getElementById('email').value = '';
-      document.getElementById('phone').value = '';
-      document.getElementById('message').value = '';
-      document.getElementById('source').value = '';
-      charDisplay.textContent = '0 / 500';
-      charDisplay.className = 'char-count';
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-      selectedTopic = '';
-    });
-
-    // Clear error on input
-    ['fname', 'lname', 'email', 'message'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        document.getElementById(id).classList.remove('error');
-        document.getElementById(id + 'Err').style.display = 'none';
-      });
-    });
-  </script>
 </body>
 </html>

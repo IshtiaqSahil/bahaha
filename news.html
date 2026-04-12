@@ -235,23 +235,24 @@
 </head>
 <body>
 
-  <!-- NAV -->
+    <!-- NAV -->
   <nav id="navbar">
     <a href="index.html" class="nav-logo">BOUNDLESS FC</a>
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
       <li><a href="activities.html">Activities</a></li>
-      <li><a href="event.html">Events</a></li>
-      <li><a href="highlight.html">Highlights</a></li>
-      <li><a href="news.html" class="active">News</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
+      <li><a href="news.html">News</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <a href="register.html" class="nav-join">Join</a>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+    <a href="#" class="nav-join open-login" data-tab="register">Join</a>
   </nav>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
-    <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=1800&q=80');"></div>
+    <div class="page-hero-bg" style="background-image: url('assets/images/IMG/club match active shot 2.jpeg');"></div>
     <div class="page-hero-content">
       <p class="page-hero-label">Boundless FC · Latest</p>
       <h1 class="page-hero-title">NEWS &<br><span class="stroke">UPDATES</span></h1>
@@ -278,7 +279,7 @@
   <div class="featured-article">
     <div class="featured-img-wrap">
       <img class="featured-img"
-        src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=1200&q=80"
+        src="assets/images/IMG/club group shot night 1.jpeg"
         alt="Season Kickoff Tournament" />
       <span class="featured-badge">Featured</span>
     </div>
@@ -306,7 +307,7 @@
         <a href="#" class="article-card" data-category="schedule" data-title="New Training Schedule Released for Q2">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Training" />
+              src="assets/images/IMG/club match active shot 1.jpeg" alt="Training" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Schedule</span></div>
@@ -322,7 +323,7 @@
         <a href="#" class="article-card" data-category="community" data-title="Welcome to Our Newest Members — January Intake">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=80" alt="Members" />
+              src="assets/images/IMG/club group shot night 2.jpeg" alt="Members" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Community</span></div>
@@ -338,7 +339,7 @@
         <a href="#" class="article-card" data-category="announcement" data-title="Boundless Cup 2025 — Registration Now Open">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400&q=80" alt="Tournament" />
+              src="assets/images/IMG/club group shot day 1.jpeg" alt="Tournament" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Announcement</span></div>
@@ -354,7 +355,7 @@
         <a href="#" class="article-card" data-category="results" data-title="March Results Roundup — Week 3 & 4">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1550881111-c5b4f2e5b6d8?w=400&q=80" alt="Results" />
+              src="assets/images/IMG/club match shot 4.jpeg" alt="Results" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Results</span></div>
@@ -370,7 +371,7 @@
         <a href="#" class="article-card" data-category="announcement" data-title="Venue Change — April Wednesday Sessions">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1519766304817-4f37bda74a26?w=400&q=80" alt="Venue" />
+              src="assets/images/IMG/club group shot night 4.jpeg" alt="Venue" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Announcement</span></div>
@@ -386,7 +387,7 @@
         <a href="#" class="article-card" data-category="community" data-title="Charity Match Raises RM 3,200 for Local Youth Club">
           <div class="article-thumb-wrap">
             <img class="article-thumb"
-              src="https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=80" alt="Charity" />
+              src="assets/images/IMG/club shirt feature design shot.jpeg" alt="Charity" />
           </div>
           <div class="article-body">
             <div class="article-tags"><span class="article-tag">Community</span></div>
@@ -476,28 +477,30 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+    <!-- FOOTER -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">BOUNDLESS FC</div>
         <p class="footer-desc">A futsal community built for those who live and breathe the game. Play without limits.</p>
+        <p class="footer-desc" style="margin-top:10px;">Email: <a href="mailto:boundlesskl@gmail.com" style="color:var(--gold);">boundlesskl@gmail.com</a></p>
       </div>
       <div class="footer-col">
         <h4>Pages</h4>
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="activities.html">Activities</a></li>
-          <li><a href="event.html">Events</a></li>
-          <li><a href="highlight.html">Highlights</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="highlights.html">Highlights</a></li>
           <li><a href="news.html">News</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Community</h4>
         <ul>
-          <li><a href="register.html">Join Us</a></li>
+          <li><a href="register.html">Register</a></li>
           <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="resources.html">Resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -505,23 +508,19 @@
       <div class="footer-col">
         <h4>Follow</h4>
         <ul>
-          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram</a></li>
+          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram @boundless_fc</a></li>
+          <li><a href="mailto:boundlesskl@gmail.com">boundlesskl@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 Boundless FC</span>
-      <span>Futsal Community</span>
+      <span>Futsal Community · Est. 2024</span>
     </div>
   </footer>
+  <script src="assets/js/shared.js"></script>
 
   <script>
-    // Navbar scroll
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
     // Scroll reveal
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {

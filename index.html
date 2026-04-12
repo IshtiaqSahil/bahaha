@@ -11,18 +11,19 @@
 </head>
 <body>
 
-  <!-- NAV -->
+    <!-- NAV -->
   <nav id="navbar">
     <a href="index.html" class="nav-logo">BOUNDLESS FC</a>
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
       <li><a href="activities.html">Activities</a></li>
-      <li><a href="event.html">Events</a></li>
-      <li><a href="highlight.html">Highlights</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
       <li><a href="news.html">News</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <a href="register.html" class="nav-join">Join</a>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+    <a href="#" class="nav-join open-login" data-tab="register">Join</a>
   </nav>
 
   <!-- HERO -->
@@ -36,8 +37,8 @@
         LIMITS
       </h1>
       <div class="hero-actions">
-        <a href="register.html" class="btn-white">Join Now</a>
-        <a href="highlight.html" class="btn-line">Watch Highlights</a>
+        <a href="#" class="btn-gold open-login" data-tab="register">Join Now</a>
+        <a href="highlights.html" class="btn-line">Watch Highlights</a>
       </div>
     </div>
   </section>
@@ -91,7 +92,7 @@
         <p class="label">Gallery</p>
         <h2 class="heading">LIVE THE<br><span class="stroke">MOMENT</span></h2>
       </div>
-      <a href="highlight.html" class="btn-line">View All</a>
+      <a href="highlights.html" class="btn-line">View All</a>
     </div>
     <div class="gallery-grid reveal">
       <div class="g-item g1">
@@ -127,7 +128,7 @@
         <span class="activity-tag">Weekly</span>
         <span class="activity-arrow">→</span>
       </a>
-      <a href="event.html" class="activity-row">
+      <a href="events.html" class="activity-row">
         <span class="activity-num">02</span>
         <span class="activity-name">TOURNAMENTS</span>
         <span class="activity-tag">Competitive</span>
@@ -139,7 +140,7 @@
         <span class="activity-tag">Development</span>
         <span class="activity-arrow">→</span>
       </a>
-      <a href="event.html" class="activity-row">
+      <a href="events.html" class="activity-row">
         <span class="activity-num">04</span>
         <span class="activity-name">SPECIAL EVENTS</span>
         <span class="activity-tag">Community</span>
@@ -162,7 +163,7 @@
     <div class="news-grid reveal">
       <a href="news.html" class="news-card">
         <img class="news-card-img"
-          src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&q=80"
+          src="assets/images/IMG/club match active shot 1.jpeg"
           alt="News" />
         <div class="news-date">March 2025</div>
         <div class="news-title">Season Kickoff Tournament — Results Are In</div>
@@ -170,7 +171,7 @@
       </a>
       <a href="news.html" class="news-card">
         <img class="news-card-img"
-          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"
+          src="assets/images/IMG/club group shot night 2.jpeg"
           alt="News" />
         <div class="news-date">Feb 2025</div>
         <div class="news-title">New Training Schedule Released for Q2</div>
@@ -178,7 +179,7 @@
       </a>
       <a href="news.html" class="news-card">
         <img class="news-card-img"
-          src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80"
+          src="assets/images/IMG/club match shot 4.jpeg"
           alt="News" />
         <div class="news-date">Jan 2025</div>
         <div class="news-title">Welcome to Our Newest Members — January Intake</div>
@@ -201,28 +202,30 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+    <!-- FOOTER -->
   <footer>
     <div class="footer-top">
       <div>
         <div class="footer-logo">BOUNDLESS FC</div>
         <p class="footer-desc">A futsal community built for those who live and breathe the game. Play without limits.</p>
+        <p class="footer-desc" style="margin-top:10px;">Email: <a href="mailto:boundlesskl@gmail.com" style="color:var(--gold);">boundlesskl@gmail.com</a></p>
       </div>
       <div class="footer-col">
         <h4>Pages</h4>
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="activities.html">Activities</a></li>
-          <li><a href="event.html">Events</a></li>
-          <li><a href="highlight.html">Highlights</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="highlights.html">Highlights</a></li>
           <li><a href="news.html">News</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Community</h4>
         <ul>
-          <li><a href="register.html">Join Us</a></li>
+          <li><a href="register.html">Register</a></li>
           <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="resources.html">Resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -230,23 +233,19 @@
       <div class="footer-col">
         <h4>Follow</h4>
         <ul>
-          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram</a></li>
+          <li><a href="https://www.instagram.com/boundless_fc" target="_blank">Instagram @boundless_fc</a></li>
+          <li><a href="mailto:boundlesskl@gmail.com">boundlesskl@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 Boundless FC</span>
-      <span>Futsal Community</span>
+      <span>Futsal Community · Est. 2024</span>
     </div>
   </footer>
+  <script src="assets/js/shared.js"></script>
 
   <script>
-    // Navbar scroll
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
     // Scroll reveal
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {
